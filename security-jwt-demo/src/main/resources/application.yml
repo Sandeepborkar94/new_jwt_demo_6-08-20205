@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demojwt   # Change jdbc:mysql to jdbc:postgresql and port 3306 to 5432
+    username: postgres                                 # Adjust if your PostgreSQL user is different
+    password: root                                 # Adjust if your PostgreSQL password is different
+    driver-class-name: org.postgresql.Driver        # Use PostgreSQL driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect  # Use PostgreSQL dialect
+
+jwt:
+  secret: Y8ZbNq7tX@M#n3$PkLuA2vR6sQxW4eC9
+  expiration: 86400000 # 24 hours in ms
+
+server:
+  port: 8005
