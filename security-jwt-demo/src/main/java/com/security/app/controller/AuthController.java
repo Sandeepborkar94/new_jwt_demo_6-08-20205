@@ -20,7 +20,8 @@ public class AuthController {
     @Autowired private AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
+    public ResponseEntity<String> register(@RequestBody RegisterRequest request) 
+    {
         authService.register(request);
         return ResponseEntity.ok("User registered");
     }
