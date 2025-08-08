@@ -19,14 +19,22 @@ import com.security.app.dto.JwtResponse;
 
 
 @Service
-public class AuthService {
+public class AuthService 
+{
+    @Autowired 
+    private UserRepository userRepository;
+    
+    @Autowired 
+    private PasswordEncoder passwordEncoder;
+    
+    @Autowired 
+    private JwtService jwtService;
+    
+    @Autowired 
+    private AuthenticationManager authenticationManager;
 
-    @Autowired private UserRepository userRepository;
-    @Autowired private PasswordEncoder passwordEncoder;
-    @Autowired private JwtService jwtService;
-    @Autowired private AuthenticationManager authenticationManager;
-
-    public void register(RegisterRequest request) {
+    public void register(RegisterRequest request) 
+    {
         User user = User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
@@ -35,9 +43,11 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    public JwtResponse login(LoginRequest request) {
+    public JwtResponse login(LoginRequest request)
+    {
         Authentication auth = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+                new UsernamePasswordAuthenticationToken(request.getEmail(), 
+                		request.getPassword())
         );
         String token = jwtService.generateToken((UserDetails) auth.getPrincipal());
         return new JwtResponse(token);
